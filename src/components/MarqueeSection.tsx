@@ -48,7 +48,7 @@ export default function MarqueeSection() {
             src={src}
             alt="Marquee Item"
             loading="lazy"
-            className="w-[420px] h-[270px] rounded-2xl object-cover shrink-0 opacity-65 grayscale-[35%] brightness-[0.8] hover:opacity-100 hover:grayscale-0 hover:brightness-100 transition-all duration-500"
+            className="w-[240px] h-[160px] sm:w-[420px] sm:h-[270px] rounded-2xl object-cover shrink-0 opacity-65 grayscale-[35%] brightness-[0.8] hover:opacity-100 hover:grayscale-0 hover:brightness-100 transition-all duration-500"
           />
         ))}
       </div>
@@ -64,7 +64,7 @@ export default function MarqueeSection() {
             src={src}
             alt="Marquee Item"
             loading="lazy"
-            className="w-[420px] h-[270px] rounded-2xl object-cover shrink-0 opacity-65 grayscale-[35%] brightness-[0.8] hover:opacity-100 hover:grayscale-0 hover:brightness-100 transition-all duration-500"
+            className="w-[240px] h-[160px] sm:w-[420px] sm:h-[270px] rounded-2xl object-cover shrink-0 opacity-65 grayscale-[35%] brightness-[0.8] hover:opacity-100 hover:grayscale-0 hover:brightness-100 transition-all duration-500"
           />
         ))}
       </div>

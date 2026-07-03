@@ -250,7 +250,7 @@ export default function DevSpecsModal({ isOpen, onClose, onSudoMode }: DevSpecsM
             <div className="grid grid-cols-1 lg:grid-cols-[30%_70%] flex-1 overflow-hidden">
               
               {/* Left Panel: Simulated System Resource Telemetry */}
-              <div className="border-b lg:border-b-0 lg:border-r border-[#D7E2EA]/10 p-6 flex flex-col gap-6 overflow-y-auto bg-black/40">
+              <div className="hidden lg:flex border-r border-[#D7E2EA]/10 p-6 flex-col gap-6 overflow-y-auto bg-black/40">
                 <div>
                   <h4 className="text-xs uppercase tracking-[0.2em] text-[#D7E2EA]/40 mb-4 flex items-center gap-2">
                     <Activity className="w-3.5 h-3.5 text-blue-400" />

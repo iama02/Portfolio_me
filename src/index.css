@@ -189,3 +189,11 @@ html.light .text-purple-400 {
   color: #7E22CE !important;
 }
 
+/* Mobile dropdown override */
+html.light .mobile-menu-dropdown {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08) !important;
+}
+
+

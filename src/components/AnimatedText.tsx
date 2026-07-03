@@ -11,26 +11,26 @@ export default function AnimatedText({ text, className }: AnimatedTextProps) {
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 0.8', 'end 0.2'],
+    offset: ['start 0.9', 'end 0.1'],
   });
 
-  const chars = text.split('');
+  const words = text.split(' ');
 
   return (
     <p ref={containerRef} className={className}>
-      {chars.map((char, i) => {
-        const start = i / chars.length;
-        const end = (i + 1) / chars.length;
+      {words.map((word, wordIndex) => {
+        const start = wordIndex / words.length;
+        const end = (wordIndex + 1.5) / words.length;
         
-        const opacity = useTransform(scrollYProgress, [start, end], [0.2, 1]);
+        const opacity = useTransform(scrollYProgress, [start, Math.min(end, 1)], [0.2, 1]);
 
         return (
           <motion.span
-            key={i}
+            key={wordIndex}
             style={{ opacity }}
-            className="inline-block whitespace-pre"
+            className="inline-block mr-[0.25em]"
           >
-            {char}
+            {word}
           </motion.span>
         );
       })}

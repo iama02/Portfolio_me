@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/src/lib/utils';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import FadeIn from './FadeIn';
 
 const NAV_LINKS = [
@@ -15,6 +15,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('theme') || 'dark';
@@ -85,7 +86,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 className={cn(
-                  "relative text-[0.65rem] md:text-xs lg:text-[0.85rem] font-medium uppercase tracking-[0.2em] transition-all duration-300 whitespace-nowrap",
+                  "text-[0.65rem] md:text-xs lg:text-[0.85rem] font-medium uppercase tracking-[0.2em] transition-all duration-300 whitespace-nowrap relative hidden sm:inline-block",
                   isActive ? "text-white opacity-100" : "text-[#D7E2EA] opacity-40 hover:opacity-100 hover:text-white"
                 )}
               >
@@ -128,12 +129,63 @@ export default function Navbar() {
             href="/MyResume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[0.65rem] md:text-xs lg:text-[0.85rem] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-white/20 hover:border-white/85 hover:bg-white/5 text-white transition-all duration-300 whitespace-nowrap ml-1 sm:ml-2"
+            className="text-[0.65rem] md:text-xs lg:text-[0.85rem] font-semibold uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-white/20 hover:border-white/85 hover:bg-white/5 text-white transition-all duration-300 whitespace-nowrap ml-1 sm:ml-2 hidden sm:inline-block"
           >
             Resume
           </a>
+
+          {/* Mobile Menu Toggle Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="p-2 sm:hidden rounded-full border border-white/10 hover:border-white/40 hover:bg-white/5 text-[#D7E2EA] hover:text-white transition-all duration-300 flex items-center justify-center cursor-pointer ml-1"
+            aria-label="Toggle navigation menu"
+          >
+            {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Dropdown Panel */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="absolute top-full left-0 w-full bg-[#0C0C0C]/95 backdrop-blur-2xl border-b border-white/10 overflow-hidden sm:hidden mobile-menu-dropdown"
+          >
+            <div className="flex flex-col p-6 gap-y-4">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.href.substring(1);
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={cn(
+                      "text-xs font-semibold uppercase tracking-[0.25em] transition-all duration-300 py-2 block",
+                      isActive ? "text-blue-400 opacity-100" : "text-[#D7E2EA] opacity-60 hover:opacity-100 hover:text-white"
+                    )}
+                  >
+                    {link.name}
+                  </a>
+                );
+              })}
+              
+              <a
+                href="/MyResume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="text-xs font-bold uppercase tracking-[0.25em] px-4 py-2.5 rounded-full border border-white/20 hover:border-white/85 hover:bg-white/5 text-white transition-all duration-300 text-center block mt-2"
+              >
+                Resume
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 }

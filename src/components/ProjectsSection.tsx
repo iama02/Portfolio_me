@@ -144,7 +144,7 @@ const Card = ({ project, index, progress, targetScale, range }: CardProps) => {
             <div className="flex flex-col gap-6 sm:gap-8 h-full">
               
               {/* Supporting Block 1 (E.g. Auth portal or first detail) */}
-              <div className="flex-1 min-h-[220px] rounded-[24px] overflow-hidden border border-white/10 relative group/sub shadow-lg bg-[#141414]">
+              <div className="flex-1 min-h-[140px] sm:min-h-[220px] rounded-[24px] overflow-hidden border border-white/10 relative group/sub shadow-lg bg-[#141414]">
                 {renderVisual(
                   project.images[0], 
                   `${project.name} Detail 1`, 
@@ -161,7 +161,7 @@ const Card = ({ project, index, progress, targetScale, range }: CardProps) => {
               </div>
               
               {/* Supporting Block 2 (With sub-tabs switcher for CampusMitra) */}
-              <div className="flex-1 min-h-[240px] rounded-[24px] overflow-hidden border border-white/10 relative group/sub shadow-lg bg-[#141414]">
+              <div className="flex-1 min-h-[160px] sm:min-h-[240px] rounded-[24px] overflow-hidden border border-white/10 relative group/sub shadow-lg bg-[#141414]">
                 {renderVisual(
                   support2Img, 
                   `${project.name} Detail 2`, 
@@ -209,7 +209,7 @@ const Card = ({ project, index, progress, targetScale, range }: CardProps) => {
             </div>
 
             {/* Right side: Prominent Feature Showcase */}
-            <div className="rounded-[24px] sm:rounded-[30px] overflow-hidden min-h-[350px] lg:h-full border border-white/10 relative group/featured shadow-2xl">
+            <div className="rounded-[24px] sm:rounded-[30px] overflow-hidden min-h-[220px] sm:min-h-[350px] lg:h-full border border-white/10 relative group/featured shadow-2xl">
               {renderVisual(
                 project.images[2], 
                 `${project.name} Main Featured Showcase`, 
